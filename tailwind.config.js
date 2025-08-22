@@ -1,3 +1,5 @@
+const { fontFamily } = require('tailwindcss/defaultTheme');
+
 module.exports = {
   content: [
     './pages/**/*.{js,ts,jsx,tsx,mdx}',
@@ -7,15 +9,16 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        primary: 'hsl(210 86% 45%)',
-        accent: 'hsl(280 78% 50%)',
-        bg: 'hsl(210 36% 13%)',
-        surface: 'hsl(210 36% 19%)',
-        'text-primary': 'hsl(0 0% 95%)',
-        'text-secondary': 'hsl(210 40% 70%)',
-        success: 'hsl(145 63% 50%)',
-        warning: 'hsl(35 94% 50%)',
-        danger: 'hsl(0 84% 60%)',
+        primary: 'hsl(var(--primary))',
+        accent: 'hsl(var(--accent))',
+        bg: 'hsl(var(--bg))',
+        surface: 'hsl(var(--surface))',
+        'text-primary': 'hsl(var(--text-primary))',
+        'text-secondary': 'hsl(var(--text-secondary))',
+        success: 'hsl(var(--success))',
+        warning: 'hsl(var(--warning))',
+        danger: 'hsl(var(--danger))',
+        'border-color': 'hsl(var(--border-color))',
       },
       spacing: {
         sm: '4px',
@@ -31,16 +34,41 @@ module.exports = {
         xl: '16px',
       },
       boxShadow: {
-        card: '0 4px 12px hsla(210, 36%, 10%, 0.3)',
+        card: 'var(--card-shadow)',
+        sm: '0 1px 2px 0 rgb(0 0 0 / 0.05)',
+        DEFAULT: '0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)',
+        md: '0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)',
+        lg: '0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)',
       },
       animation: {
-        'fade-in': 'fadeIn 0.2s ease-out',
-        'slide-up': 'slideUp 0.2s ease-out',
+        'fade-in': 'fadeIn 0.3s ease-out forwards',
+        'slide-up': 'slideUp 0.3s ease-out forwards',
+        'pulse': 'pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+        'spin': 'spin 1s linear infinite',
       },
       transitionDuration: {
         '400': '400ms',
       },
+      fontFamily: {
+        sans: ['Inter var', 'Inter', ...fontFamily.sans],
+      },
+      fontSize: {
+        'display': 'var(--font-display)',
+        'heading1': 'var(--font-heading1)',
+        'heading2': 'var(--font-heading2)',
+        'heading3': 'var(--font-heading3)',
+        'body': 'var(--font-body)',
+        'caption': 'var(--font-caption)',
+        'small': 'var(--font-small)',
+      },
+      screens: {
+        'xs': '480px',
+      },
     },
   },
   plugins: [],
+  safelist: [
+    'dark-theme',
+    'light-theme',
+  ],
 }

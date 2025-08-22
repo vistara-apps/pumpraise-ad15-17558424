@@ -3,7 +3,8 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
+  /* Dark theme (default) */
+  .dark-theme, :root {
     --primary: 210 86% 45%;
     --accent: 280 78% 50%;
     --bg: 210 36% 13%;
@@ -13,51 +14,157 @@
     --success: 145 63% 50%;
     --warning: 35 94% 50%;
     --danger: 0 84% 60%;
+    --border-color: 0 0% 100% / 0.1;
+    --card-shadow: 0 4px 12px hsla(210, 36%, 10%, 0.3);
+  }
+  
+  /* Light theme */
+  .light-theme {
+    --primary: 210 86% 45%;
+    --accent: 280 78% 50%;
+    --bg: 210 36% 98%;
+    --surface: 210 36% 95%;
+    --text-primary: 210 36% 10%;
+    --text-secondary: 210 40% 40%;
+    --success: 145 63% 40%;
+    --warning: 35 94% 50%;
+    --danger: 0 84% 60%;
+    --border-color: 210 36% 10% / 0.1;
+    --card-shadow: 0 4px 12px hsla(210, 36%, 10%, 0.1);
+  }
+  
+  /* Typography scale */
+  :root {
+    --font-display: 2.5rem;
+    --font-heading1: 2rem;
+    --font-heading2: 1.5rem;
+    --font-heading3: 1.25rem;
+    --font-body: 1rem;
+    --font-caption: 0.875rem;
+    --font-small: 0.75rem;
+  }
+  
+  /* Responsive typography */
+  @media (max-width: 640px) {
+    :root {
+      --font-display: 2rem;
+      --font-heading1: 1.75rem;
+      --font-heading2: 1.25rem;
+      --font-heading3: 1.125rem;
+    }
+  }
+  
+  /* Typography classes */
+  .text-display {
+    font-size: var(--font-display);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  
+  .text-heading1 {
+    font-size: var(--font-heading1);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  
+  .text-heading2 {
+    font-size: var(--font-heading2);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  
+  .text-heading3 {
+    font-size: var(--font-heading3);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  
+  .text-body {
+    font-size: var(--font-body);
+    line-height: 1.5;
+  }
+  
+  .text-caption {
+    font-size: var(--font-caption);
+    line-height: 1.5;
+  }
+  
+  .text-small {
+    font-size: var(--font-small);
+    line-height: 1.5;
   }
   
   body {
     @apply bg-bg text-text-primary;
     font-family: 'Inter', sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  
+  /* Focus styles for accessibility */
+  *:focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+  
+  /* Improved scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-surface/50;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-text-secondary/30 rounded-full hover:bg-text-secondary/50 transition-colors;
   }
 }
 
 @layer components {
+  /* Button styles */
   .btn-primary {
-    @apply bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-md transition-colors duration-200;
+    @apply bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-md transition-all duration-200 shadow-sm hover:shadow focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-bg;
   }
   
   .btn-secondary {
-    @apply bg-surface hover:bg-surface/80 text-text-primary px-4 py-2 rounded-md transition-colors duration-200;
+    @apply bg-surface hover:bg-surface/80 text-text-primary px-4 py-2 rounded-md transition-all duration-200 shadow-sm hover:shadow border border-border-color;
   }
   
   .btn-outline {
-    @apply border border-primary text-primary hover:bg-primary hover:text-white px-4 py-2 rounded-md transition-colors duration-200;
+    @apply border border-primary text-primary hover:bg-primary hover:text-white px-4 py-2 rounded-md transition-all duration-200;
   }
   
   .btn-destructive {
-    @apply bg-danger hover:bg-danger/90 text-white px-4 py-2 rounded-md transition-colors duration-200;
+    @apply bg-danger hover:bg-danger/90 text-white px-4 py-2 rounded-md transition-all duration-200 shadow-sm hover:shadow;
   }
   
   .btn-ghost {
-    @apply hover:bg-surface/50 text-text-primary px-4 py-2 rounded-md transition-colors duration-200;
+    @apply hover:bg-surface/50 text-text-primary px-4 py-2 rounded-md transition-all duration-200;
   }
   
-  .card {
-    @apply bg-surface border border-white/10 rounded-lg p-6 shadow-card;
+  /* Card styles */
+  .card-default {
+    @apply bg-surface border border-border-color rounded-lg p-6 shadow-card transition-shadow hover:shadow-lg;
+  }
+  
+  .card-with-header {
+    @apply bg-surface border border-border-color rounded-lg shadow-card transition-shadow hover:shadow-lg overflow-hidden;
   }
   
   .card-header {
-    @apply border-b border-white/10 pb-4 mb-4;
+    @apply border-b border-border-color pb-4 mb-4;
   }
   
   .card-footer {
-    @apply border-t border-white/10 pt-4 mt-4;
+    @apply border-t border-border-color pt-4 mt-4;
   }
   
+  /* Form elements */
   .input-field {
-    @apply bg-surface border border-white/20 rounded-md px-3 py-2 text-text-primary placeholder:text-text-secondary focus:border-primary focus:outline-none transition-colors duration-200;
+    @apply bg-surface border border-border-color rounded-md px-3 py-2 text-text-primary placeholder:text-text-secondary focus:border-primary focus:outline-none transition-colors duration-200;
   }
   
+  /* Progress bar */
   .progress-bar {
     @apply w-full bg-surface rounded-full h-2 overflow-hidden;
   }
@@ -66,11 +173,32 @@
     @apply h-full bg-primary transition-all duration-[400ms] ease-out;
   }
   
+  /* Tooltip */
   .tooltip {
-    @apply bg-surface border border-white/20 rounded-md px-2 py-1 text-sm text-text-primary shadow-lg;
+    @apply bg-surface border border-border-color rounded-md px-2 py-1 text-sm text-text-primary shadow-lg;
+  }
+  
+  /* Animations */
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out forwards;
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out forwards;
+  }
+  
+  /* Accessibility */
+  .sr-only {
+    @apply absolute w-px h-px p-0 -m-px overflow-hidden whitespace-nowrap border-0;
+  }
+  
+  /* Focus trap for modals */
+  .focus-trap {
+    @apply outline-none;
   }
 }
 
+/* Animations */
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -79,4 +207,14 @@
 @keyframes slideUp {
   from { transform: translateY(10px); opacity: 0; }
   to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }

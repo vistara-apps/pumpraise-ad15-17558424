@@ -1,4 +1,3 @@
-
 'use client';
 
 import { type ReactNode } from 'react';
@@ -7,10 +6,18 @@ interface InputProps {
   placeholder?: string;
   value?: string;
   onChange?: (value: string) => void;
-  type?: 'text' | 'number' | 'email';
+  type?: 'text' | 'number' | 'email' | 'password';
   icon?: ReactNode;
   className?: string;
   disabled?: boolean;
+  name?: string;
+  id?: string;
+  required?: boolean;
+  ariaLabel?: string;
+  min?: number;
+  max?: number;
+  step?: number;
+  error?: string;
 }
 
 export function Input({
@@ -21,7 +28,18 @@ export function Input({
   icon,
   className = '',
   disabled = false,
+  name,
+  id,
+  required = false,
+  ariaLabel,
+  min,
+  max,
+  step,
+  error,
 }: InputProps) {
+  // Generate a unique ID if not provided
+  const inputId = id || `input-${Math.random().toString(36).substring(2, 9)}`;
+  
   return (
     <div className={`relative ${className}`}>
       {icon && (
@@ -35,8 +53,29 @@ export function Input({
         value={value}
         onChange={(e) => onChange?.(e.target.value)}
         disabled={disabled}
-        className={`input-default w-full ${icon ? 'pl-10' : ''} ${disabled ? 'opacity-50 cursor-not-allowed' : ''}`}
+        name={name}
+        id={inputId}
+        required={required}
+        aria-label={ariaLabel || placeholder}
+        aria-invalid={!!error}
+        aria-describedby={error ? `${inputId}-error` : undefined}
+        min={min}
+        max={max}
+        step={step}
+        className={`input-field w-full min-h-[44px] ${icon ? 'pl-10' : ''} ${
+          disabled ? 'opacity-50 cursor-not-allowed' : ''
+        } ${error ? 'border-danger focus:border-danger' : ''}`}
       />
+      
+      {error && (
+        <div 
+          id={`${inputId}-error`}
+          className="text-danger text-caption mt-sm"
+          role="alert"
+        >
+          {error}
+        </div>
+      )}
     </div>
   );
 }
