@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -27,6 +26,7 @@ import { PortfolioChart } from './components/PortfolioChart';
 import { ParticipationModal } from './components/ParticipationModal';
 import { Button } from './components/ui/Button';
 import { Card } from './components/ui/Card';
+import { ThemeToggle } from './components/ui/ThemeToggle';
 
 import { MOCK_ICOS, STAKING_TIERS } from './lib/constants';
 import { type ICOProject, type ParticipationRecord } from './types';
@@ -107,12 +107,13 @@ export default function App() {
     <div className="min-h-screen bg-bg text-text-primary">
       <div className="max-w-3xl mx-auto px-4 py-lg">
         {/* Header */}
-        <header className="flex justify-between items-center mb-lg">
+        <header className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-lg gap-md sm:gap-0">
           <div>
             <h1 className="text-display text-primary">PumpRaise</h1>
             <p className="text-caption text-text-secondary">Stake. Raise. Visualize.</p>
           </div>
-          <div className="flex items-center space-x-md">
+          <div className="flex items-center space-x-md self-end sm:self-auto">
+            <ThemeToggle />
             <Wallet>
               <ConnectWallet>
                 <Name className="text-inherit" />
@@ -132,11 +133,11 @@ export default function App() {
         </header>
 
         {/* Stats Overview */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-lg mb-lg">
-          <Card>
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-lg mb-lg">
+          <Card role="region" ariaLabel="Total Invested Statistics">
             <div className="flex items-center space-x-md">
               <div className="p-md bg-primary/20 rounded-lg">
-                <TrendingUp className="w-6 h-6 text-primary" />
+                <TrendingUp className="w-6 h-6 text-primary" aria-hidden="true" />
               </div>
               <div>
                 <div className="text-heading2">${totalInvested.toLocaleString()}</div>
@@ -145,10 +146,10 @@ export default function App() {
             </div>
           </Card>
           
-          <Card>
+          <Card role="region" ariaLabel="Active ICOs Statistics">
             <div className="flex items-center space-x-md">
               <div className="p-md bg-accent/20 rounded-lg">
-                <Target className="w-6 h-6 text-accent" />
+                <Target className="w-6 h-6 text-accent" aria-hidden="true" />
               </div>
               <div>
                 <div className="text-heading2">{activeICOs}</div>
@@ -157,10 +158,10 @@ export default function App() {
             </div>
           </Card>
           
-          <Card>
+          <Card role="region" ariaLabel="Total Raised Statistics" className="sm:col-span-2 md:col-span-1">
             <div className="flex items-center space-x-md">
               <div className="p-md bg-success/20 rounded-lg">
-                <Users className="w-6 h-6 text-success" />
+                <Users className="w-6 h-6 text-success" aria-hidden="true" />
               </div>
               <div>
                 <div className="text-heading2">${(totalRaised / 1000000).toFixed(1)}M</div>
@@ -179,43 +180,53 @@ export default function App() {
             
             {/* ICO List */}
             <div className="space-y-lg">
-              <h2 className="text-heading1">Available ICOs</h2>
-              {MOCK_ICOS.map(ico => (
-                <ICOCard
-                  key={ico.projectId}
-                  ico={ico}
-                  userStake={currentStake}
-                  onParticipate={handleParticipate}
-                />
-              ))}
+              <h2 className="text-heading1" id="available-icos">Available ICOs</h2>
+              <div className="space-y-lg" role="list" aria-labelledby="available-icos">
+                {MOCK_ICOS.map(ico => (
+                  <div key={ico.projectId} role="listitem">
+                    <ICOCard
+                      ico={ico}
+                      userStake={currentStake}
+                      onParticipate={handleParticipate}
+                    />
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
           
           {/* Right Column */}
-          <div className="space-y-lg">
+          <div className="space-y-lg mt-lg lg:mt-0">
             <PortfolioChart participations={participations} />
             
             {/* Recent Activity */}
-            <Card variant="withHeader"
-              header={<h3 className="text-heading2">Recent Activity</h3>}
+            <Card 
+              variant="withHeader"
+              header={<h3 className="text-heading2" id="recent-activity">Recent Activity</h3>}
+              role="region"
+              ariaLabel="Recent Activity"
             >
               {participations.length === 0 ? (
                 <div className="text-center py-lg text-text-secondary">
-                  <TrendingUp className="w-8 h-8 mx-auto mb-md opacity-50" />
+                  <TrendingUp className="w-8 h-8 mx-auto mb-md opacity-50" aria-hidden="true" />
                   <div className="text-body">No activity yet</div>
                   <div className="text-caption">Participate in an ICO to get started</div>
                 </div>
               ) : (
-                <div className="space-y-md">
+                <div className="space-y-md" role="list" aria-labelledby="recent-activity">
                   {participations.slice(-3).reverse().map(participation => (
-                    <div key={participation.recordId} className="flex justify-between items-center py-md border-b border-text-secondary/10 last:border-b-0">
+                    <div 
+                      key={participation.recordId} 
+                      className="flex flex-col sm:flex-row justify-between items-start sm:items-center py-md border-b border-border-color last:border-b-0"
+                      role="listitem"
+                    >
                       <div>
                         <div className="text-body font-medium">Project {participation.projectId}</div>
                         <div className="text-caption text-text-secondary">
                           {participation.timestamp.toLocaleDateString()}
                         </div>
                       </div>
-                      <div className="text-right">
+                      <div className="text-left sm:text-right mt-sm sm:mt-0">
                         <div className="text-body font-medium text-success">
                           ${participation.contributionAmount}
                         </div>
@@ -230,11 +241,12 @@ export default function App() {
         </div>
 
         {/* Footer */}
-        <footer className="mt-xxl pt-lg flex justify-center">
+        <footer className="mt-xxl pt-lg flex justify-center border-t border-border-color">
           <Button
             variant="ghost"
             size="sm"
             onClick={() => openUrl('https://base.org/builders/minikit')}
+            ariaLabel="Learn more about Base MiniKit"
           >
             Built on Base with MiniKit
           </Button>
